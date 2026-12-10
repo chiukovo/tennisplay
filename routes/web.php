@@ -68,8 +68,16 @@ $seoData = [
     'instant-play' => [
         'title' => '現在想打 | 即時揪球聊天室 | LoveTennis',
         'description' => '即時發布揪球訊息，找到現在就能上場的網球球友。分區聊天室，媒合更快速！',
+    ],
+    'guide' => [
+        'title' => '網球約打教學：第一次約打、NTRP 分級、新手球拍怎麼挑 | LoveTennis',
+        'description' => '第一次網球約打要準備什麼？NTRP 1.0 到 7.0 怎麼分？新手球拍重量、拍面、線怎麼挑？LoveTennis 網球約打完整教學。',
     ]
 ];
+
+Route::get('/guide', function () use ($seoData) {
+    return view('guide', ['seo' => $seoData['guide']]);
+});
 
 Route::get('/', function () use ($seoData) {
     $initialPlayers = \App\Models\Player::active()->latest()->take(8)->get();
@@ -198,6 +206,7 @@ Route::get('/sitemap.xml', function () {
         url('/settings'),
         url('/privacy'),
         url('/instant-play'),
+        url('/guide'),
     ];
 
     $eventUrls = \App\Models\Event::select('id', 'updated_at')

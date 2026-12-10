@@ -72,11 +72,19 @@ $seoData = [
     'guide' => [
         'title' => '網球約打教學：第一次約打、NTRP 分級、新手球拍怎麼挑 | LoveTennis',
         'description' => '第一次網球約打要準備什麼？NTRP 1.0 到 7.0 怎麼分？新手球拍重量、拍面、線怎麼挑？LoveTennis 網球約打完整教學。',
+    ],
+    'guide-racket' => [
+        'title' => '新手網球拍怎麼選：重量、拍面、線床密度完整指南 | LoveTennis',
+        'description' => '新手買第一支網球拍不知道怎麼挑？重量、拍面大小、線床密度一次講清楚，給你明確的建議範圍，買拍不再憑感覺。',
     ]
 ];
 
 Route::get('/guide', function () use ($seoData) {
     return view('guide', ['seo' => $seoData['guide']]);
+});
+
+Route::get('/guide/racket', function () use ($seoData) {
+    return view('guide-racket', ['seo' => $seoData['guide-racket']]);
 });
 
 Route::get('/', function () use ($seoData) {
@@ -207,6 +215,7 @@ Route::get('/sitemap.xml', function () {
         url('/privacy'),
         url('/instant-play'),
         url('/guide'),
+        url('/guide/racket'),
     ];
 
     $eventUrls = \App\Models\Event::select('id', 'updated_at')

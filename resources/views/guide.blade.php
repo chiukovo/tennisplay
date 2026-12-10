@@ -48,8 +48,19 @@
 
             <section class="mb-10">
                 <h2 class="text-2xl font-bold text-slate-900 mb-4">NTRP 分級說明：1.0 到 7.0 怎麼分</h2>
-                <p class="leading-relaxed mb-4">NTRP 是網球最常用的程度分級，從 1.0 到 7.0。1.0 到 2.0 是剛開始學，會發球和基本的正反手；2.5 到 3.0 可以來回打幾拍，但發球還不穩；3.5 到 4.0 可以控制方向、會切球和上網；4.5 以上是比賽型，有戰術、體能和穩定性。</p>
-                <p class="leading-relaxed mb-4">建議寧可報低一點，第一次打完再調整。報太高只會被電，報低一點反而打得開心，也更容易約到下一次。在 LoveTennis 建立球友卡時，照這個標準填寫，你的約打媒合會準很多。</p>
+                <p class="leading-relaxed mb-4">NTRP 是美國網球協會（USTA）制定的網球能力分級，從 1.0（初學者）到 7.0（職業選手）。下面按等級拆開來寫，對照正手、反手、發球和網前四個面向，你就知道自己該填哪一級。</p>
+                <div class="space-y-4 text-slate-600 leading-relaxed">
+                    <p><strong class="text-slate-900">1.0：</strong>初學者，包括第一次打網球的人。還在學基本動作和規則。</p>
+                    <p><strong class="text-slate-900">1.5：</strong>打球時間不長，還只顧得上把球來回打起來，談不上控制。</p>
+                    <p><strong class="text-slate-900">2.0：</strong>正手揮拍動作不完整，不容易控制擊球方向；反手不願意用，偶爾接一下也沒把握；發球動作不完整、拋球不穩定，經常雙誤；還沒有主動上網的意識。</p>
+                    <p><strong class="text-slate-900">2.5：</strong>正手動作有所改進，開始能夠慢節奏對攻；發球和接發球還是容易失誤。</p>
+                    <p><strong class="text-slate-900">3.0：</strong>正反手可以來回打幾拍，開始有一點方向控制；發球仍不穩定，雙誤不少；網前只會基本的截擊。</p>
+                    <p><strong class="text-slate-900">3.5：</strong>正手可以控制方向和深淺，會切球；反手比較穩定；發球有速度變化，開始會上網搶攻。</p>
+                    <p><strong class="text-slate-900">4.0：</strong>正反手都能控制方向和落點，會切球、上網、放小球；發球偶爾能直接得分；雙打能搶網、隨球上網，和同伴有配合。這個等級在業餘比賽一般都能拿名次。</p>
+                    <p><strong class="text-slate-900">4.5：</strong>比賽型打法，有戰術、體能和穩定性；能針對對手弱點打球，多拍拉鋸也能保持耐心。</p>
+                    <p><strong class="text-slate-900">5.0 以上：</strong>半職業到職業水準，5.0 是高水平業餘或大學校隊，6.0 是接受過強化訓練、全國比賽拿過名次的選手，7.0 是參加國際大賽、以獎金為收入的職業選手。</p>
+                </div>
+                <p class="leading-relaxed mt-4">建議寧可報低一點，第一次打完再調整。報太高只會被電，報低一點反而打得開心，也更容易約到下一次。在 LoveTennis 建立球友卡時，照這個標準填寫，你的約打媒合會準很多。</p>
             </section>
 
             <section class="mb-10">

@@ -209,6 +209,17 @@
         @include('pages.instant-play')
     </main>
 
+    {{-- AdSense: 全站共用展示廣告 --}}
+    <div class="max-w-6xl w-full mx-auto px-4 pb-4">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-2560043137442562"
+             data-ad-slot="4286195067"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
     {{-- Footer --}}
     <footer class="max-w-6xl w-full mx-auto px-4 py-8 pb-16 sm:pb-12 border-t border-slate-200">
         <div class="flex flex-col md:flex-row justify-between items-center gap-4">

@@ -26,6 +26,7 @@
                 現在想打
                 <span v-if="navRefreshing && navRefreshView === 'instant-play'" class="ml-2 inline-block w-2.5 h-2.5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></span>
             </a>
+            <a href="/guide" class="hover:text-slate-900 transition-colors">網球教學</a>
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-4 shrink-0">

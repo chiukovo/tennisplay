@@ -209,6 +209,22 @@
         @include('pages.instant-play')
     </main>
 
+
+    {{-- Guide internal links: /guide 與 /guide/racket 原本首頁無任何連結（孤兒頁），補 SSR 內連導流 --}}
+    <section class="max-w-6xl w-full mx-auto px-4 pb-8" aria-label="網球教學">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 mb-3">網球教學</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+            <a href="/guide" class="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-blue-300 hover:shadow-sm transition">
+                <span class="block font-black text-slate-900">網球約打教學：第一次約打、NTRP 分級</span>
+                <span class="block text-sm text-slate-500 mt-1">NTRP 1.0–7.0 逐級拆解、約打禮儀與流程，新手第一次約打不踩雷。</span>
+            </a>
+            <a href="/guide/racket" class="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-blue-300 hover:shadow-sm transition">
+                <span class="block font-black text-slate-900">新手網球拍怎麼選：重量、拍面、線床密度</span>
+                <span class="block text-sm text-slate-500 mt-1">依程度與打法挑拍的完整指南，附選購重點整理。</span>
+            </a>
+        </div>
+    </section>
+
     {{-- AdSense: 全站共用展示廣告 --}}
     <div class="max-w-6xl w-full mx-auto px-4 pb-4">
         <ins class="adsbygoogle"
@@ -253,6 +269,8 @@
                         </svg>
                         <span class="uppercase">贊助我</span>
                     </a>
+                    <a href="/guide" class="hover:text-blue-600 uppercase transition-colors">網球約打教學</a>
+                    <a href="/guide/racket" class="hover:text-blue-600 uppercase transition-colors">新手球拍指南</a>
                     <a href="/privacy" @click.prevent="navigateTo('privacy')" class="hover:text-blue-600 uppercase transition-colors">隱私權政策</a>
                     <a href="/sitemap" @click.prevent="navigateTo('sitemap')" class="hover:text-blue-600 uppercase transition-colors">網站地圖</a>
                 </div>

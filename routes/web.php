@@ -142,9 +142,28 @@ Route::get('/events/{id}', function ($id) use ($seoData) {
     $seo = $seoData['events'];
 
     if ($event) {
+        // Meta description 帶日期/地點/程度，避免所有活動頁同一句（軟重複）
+        $descParts = [];
+        if ($event->event_date) {
+            $descParts[] = $event->event_date->format('Y/m/d H:i') . ' 開打';
+        }
+        if ($event->location) {
+            $descParts[] = '地點：' . $event->location;
+        }
+        if ($event->level_min) {
+            $descParts[] = '程度 NTRP ' . $event->level_min . ($event->level_max ? '–' . $event->level_max : ' 起');
+        }
+        $notes = trim(preg_replace('/\s+/u', ' ', (string) $event->notes));
+        if ($notes !== '') {
+            $descParts[] = mb_substr($notes, 0, 80);
+        }
+        $description = $descParts
+            ? mb_substr(implode('，', $descParts) . '。查看詳情與報名資訊。', 0, 160)
+            : '查看此網球活動詳情與報名資訊';
+
         $seo = [
             'title' => $event->title . ' | LoveTennis',
-            'description' => $event->notes ?: '查看此網球活動詳情與報名資訊',
+            'description' => $description,
             'og_image' => $event->player && $event->player->photo ? $event->player->photo_url : ($seoData['events']['og_image'] ?? '/img/og-default.jpg'),
             'type' => 'event',
             'start_date' => optional($event->event_date)->toAtomString(),
@@ -153,6 +172,13 @@ Route::get('/events/{id}', function ($id) use ($seoData) {
             'address' => $event->address,
             'canonical' => url('/events/' . $event->id)
         ];
+
+        // 已過期活動不進索引（頁面保留供分享連結使用）
+        if ($event->event_date && $event->event_date->isPast()) {
+            $seo['robots'] = 'noindex,follow';
+        }
+    } else {
+        $seo['robots'] = 'noindex,follow';
     }
 
     return view('index', [
@@ -178,12 +204,68 @@ Route::get('/instant-play', function () use ($seoData) {
     return view('index', ['seo' => $seoData['instant-play']]);
 });
 
-Route::get('/profile/{uid}', function ($uid) use ($seoData) {
+Route::get('/profile/{uid}', function ($uid) {
+    // 伺服器端帶入球友卡公開欄位（暱稱/地區/NTRP/自我介紹，皆為個人頁 UI 已公開欄位），
+    // 避免 100 個 profile 頁 title/meta 完全相同被視為軟重複。不輸出任何聯絡方式。
+    $user = is_numeric($uid)
+        ? \App\Models\User::with('player')->find($uid)
+        : \App\Models\User::with('player')->where('uid', $uid)->first();
+    $player = $user ? $user->player : null;
+
+    if (!$player) {
+        return view('index', [
+            'seo' => [
+                'title' => '個人主頁 | LoveTennis',
+                'description' => '查看球友的個人資料與球友卡',
+                'robots' => 'noindex,follow',
+            ]
+        ]);
+    }
+
+    $role = $player->is_coach ? '網球教練' : '網球球友';
+    $region = trim((string) $player->region);
+    $level = trim((string) $player->level);
+    $intro = trim(preg_replace('/\s+/u', ' ', (string) ($player->intro ?: ($user->bio ?? ''))));
+
+    $titleParts = [$player->name];
+    $metaBits = [];
+    if ($region !== '') {
+        $metaBits[] = $region;
+    }
+    if ($level !== '') {
+        $metaBits[] = 'NTRP ' . $level;
+    }
+    $title = $player->name
+        . ($metaBits ? '（' . implode('・', $metaBits) . '）' : '')
+        . ' | LoveTennis ' . $role;
+
+    $description = $player->name . ' 是 LoveTennis 上的' . ($region !== '' ? $region : '') . $role
+        . ($level !== '' ? '，NTRP ' . $level : '') . '。'
+        . ($intro !== '' ? mb_substr($intro, 0, 90) . ' ' : '')
+        . '查看球友卡，透過站內信約打。';
+    $description = mb_substr($description, 0, 160);
+
+    $seo = [
+        'title' => $title,
+        'description' => $description,
+        'canonical' => url('/profile/' . $user->uid),
+    ];
+    if ($player->photo) {
+        $seo['og_image'] = $player->photo_url;
+    }
+    if (!$player->is_active) {
+        $seo['robots'] = 'noindex,follow';
+    }
+
     return view('index', [
-        'seo' => [
-            'title' => '個人主頁 | LoveTennis',
-            'description' => '查看球友的個人資料與球友卡'
-        ]
+        'seo' => $seo,
+        'ssrProfile' => [
+            'name' => $player->name,
+            'role' => $role,
+            'region' => $region,
+            'level' => $level,
+            'intro' => $intro,
+        ],
     ]);
 });
 
@@ -212,8 +294,10 @@ Route::get('/sitemap.xml', function () {
         url('/guide/racket'),
     ];
 
+    // sitemap 只放未過期活動；過期活動頁本身另加 noindex,follow
     $eventUrls = \App\Models\Event::select('id', 'updated_at')
-        ->orderBy('updated_at', 'desc')
+        ->where('event_date', '>=', now())
+        ->orderBy('event_date', 'asc')
         ->take(100)
         ->get()
         ->map(function ($event) {

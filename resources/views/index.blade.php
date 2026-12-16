@@ -18,6 +18,9 @@
     <title>{{ $seo['title'] ?? 'LoveTennis | 專業網球約打媒合與球友卡社群' }}</title>
     <!-- SEO Meta Tags -->
     <meta name="description" content="{{ $seo['description'] ?? 'LoveTennis 是全台最專業的網球約打平台，提供職業級球友卡製作、透明約打費用與安全站內信媒合系統。' }}">
+    @if(!empty($seo['robots']))
+    <meta name="robots" content="{{ $seo['robots'] }}">
+    @endif
     <meta name="keywords" content="網球約打, 陪打, 揪打, 找教練, 網球找教練, 推薦教練, 網球教練推薦, 網球約球, 一起打網球, 網球揪球, 網球球友, 網球場次, 網球活動">
     @php
         $canonical = $seo['canonical'] ?? url()->current();
@@ -209,6 +212,22 @@
         @include('pages.instant-play')
     </main>
 
+
+    {{-- Profile SSR 摘要：球友卡公開欄位伺服器渲染，避免 profile 頁在爬蟲眼中全是相同空殼 --}}
+    @isset($ssrProfile)
+    <section class="max-w-6xl w-full mx-auto px-4 pb-8" aria-label="球友卡摘要">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4">
+            <h2 class="text-lg sm:text-xl font-black text-slate-900">{{ $ssrProfile['name'] }} 的球友卡</h2>
+            <p class="text-sm text-slate-600 mt-2">
+                {{ $ssrProfile['name'] }} 是 LoveTennis 上的{{ $ssrProfile['region'] }}{{ $ssrProfile['role'] }}@if($ssrProfile['level'] !== '')，NTRP {{ $ssrProfile['level'] }}@endif。
+                @if($ssrProfile['intro'] !== ''){{ $ssrProfile['intro'] }}@endif
+            </p>
+            <p class="text-sm text-slate-500 mt-2">
+                想找程度相近的球友約打？<a href="/list" class="text-blue-600 hover:text-blue-700 font-bold">瀏覽全台球友</a>，或看<a href="/guide" class="text-blue-600 hover:text-blue-700 font-bold">網球約打教學與 NTRP 分級</a>。
+            </p>
+        </div>
+    </section>
+    @endisset
 
     {{-- Guide internal links: /guide 與 /guide/racket 原本首頁無任何連結（孤兒頁），補 SSR 內連導流 --}}
     <section class="max-w-6xl w-full mx-auto px-4 pb-8" aria-label="網球教學">

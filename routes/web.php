@@ -26,47 +26,69 @@ Route::get('/app.bundle.js', function () {
 $seoData = [
     'home' => [
         'title' => 'LoveTennis | 全台最專業的網球約打媒合平台',
+        'h1' => '全台網球約打媒合',
+        'intro' => 'LoveTennis 提供全台網球約打媒合、球友卡與安全私訊功能，快速找到適合的球友，一起打球更有效率。',
         'description' => 'LoveTennis 提供全台網球約打媒合、球友卡與安全私訊功能，快速找到適合球友，一起打球更有效率。',
         'og_image' => '/img/og-default.jpg'
     ],
     'list' => [
         'title' => '找球友 | 發現您的最佳網球夥伴 | LoveTennis',
+        'h1' => '找球友',
+        'intro' => '瀏覽全台網球球友，依地區與 NTRP 等級篩選適合的網球夥伴，一鍵發送約打邀請。',
         'description' => '瀏覽全台網球球友，依據地區與 NTRP 等級篩選最適合您的網球戰友。網球約打、網球約球一鍵發送邀請！',
     ],
     'coaches' => [
         'title' => '找教練 | 專業網球教練媒合 | LoveTennis',
+        'h1' => '找教練',
+        'intro' => '搜尋全台網球教練，依地區與費用快速媒合，找到適合的教學課程。',
         'description' => '搜尋全台網球教練，依地區與費用快速媒合，找到最適合您的教學課程。',
     ],
     'create' => [
         'title' => '建立球友卡 | 展現您的網球風格 | LoveTennis',
+        'h1' => '建立球友卡',
+        'intro' => '30 秒建立專屬數位球友卡，設定程度與地區，讓網球約打媒合更順利。',
         'description' => '30秒快速建立您的專屬數位球友卡。上傳專業照、設定等級，讓網球約打、網球約球更順利。',
     ],
     'messages' => [
         'title' => '我的訊息 | 網球約打邀請管理 | LoveTennis',
+        'h1' => '我的訊息',
+        'intro' => '管理網球約打邀請與球友訊息，安全聯繫潛在夥伴。',
         'description' => '管理您的網球約打、網球約球邀請與球友訊息，安全聯繫潛在夥伴，一起打網球更有效率。',
     ],
     'events' => [
         'title' => '揪球開團 | 搜尋全台網球場次 | LoveTennis',
+        'h1' => '揪球開團',
+        'intro' => '搜尋全台網球團體與練習場次，找到合適的開團場次一起打球。',
         'description' => '即時搜尋附近的網球團體與練習場次，網球約打、網球約球、一起打網球都能快速找到合適場次。',
     ],
     'auth' => [
         'title' => '登入/註冊 | 加入 LoveTennis 社群',
+        'h1' => '登入／註冊',
+        'intro' => '使用 LINE 或電子郵件快速加入 LoveTennis，開啟網球社交體驗。',
         'description' => '使用 LINE 或電子郵件快速加入 LoveTennis，開啟專業網球社交體驗，網球約打更簡單。',
     ],
     'mycards' => [
         'title' => '我的球友卡 | 管理個人檔案 | LoveTennis',
+        'h1' => '我的球友卡',
+        'intro' => '編輯與管理您的網球特色與約打設定，讓媒合更精準。',
         'description' => '編輯與管理您的網球特色與約打設定，讓網球約球、一起打網球更精準。',
     ],
     'settings' => [
         'title' => '帳號設置 | 個性化您的網球體驗 | LoveTennis',
+        'h1' => '帳號設置',
+        'intro' => '調整預設地區與帳號偏好，享受最直覺的網球媒合服務。',
         'description' => '調整預設地區與帳號偏好，享受最直覺的網球媒合服務，網球約打更貼近需求。',
     ],
     'privacy' => [
         'title' => '隱私權政策 | LoveTennis',
+        'h1' => '隱私權政策',
+        'intro' => '了解 LoveTennis 如何保護您的個人資料與使用規範。',
         'description' => '了解 LoveTennis 如何保護您的個人資料與使用規範，安心網球約打。',
     ],
     'instant-play' => [
         'title' => '現在想打 | 即時揪球聊天室 | LoveTennis',
+        'h1' => '現在想打',
+        'intro' => '即時發布揪球訊息，找到現在就能上場的網球球友，分區聊天室媒合更快速。',
         'description' => '即時發布揪球訊息，找到現在就能上場的網球球友。分區聊天室，媒合更快速！',
     ],
     'guide' => [
@@ -163,6 +185,8 @@ Route::get('/events/{id}', function ($id) use ($seoData) {
 
         $seo = [
             'title' => $event->title . ' | LoveTennis',
+            'h1' => $event->title,
+            'intro' => $description,
             'description' => $description,
             'og_image' => $event->player && $event->player->photo ? $event->player->photo_url : ($seoData['events']['og_image'] ?? '/img/og-default.jpg'),
             'type' => 'event',
@@ -188,7 +212,10 @@ Route::get('/events/{id}', function ($id) use ($seoData) {
 });
 
 Route::get('/create-event', function () use ($seoData) {
-    return view('index', ['seo' => $seoData['events']]);
+    return view('index', ['seo' => array_merge($seoData['events'], [
+        'h1' => '建立揪球活動',
+        'intro' => '建立網球揪球活動，邀請球友一起上場。',
+    ])]);
 });
 
 
@@ -216,6 +243,8 @@ Route::get('/profile/{uid}', function ($uid) {
         return view('index', [
             'seo' => [
                 'title' => '個人主頁 | LoveTennis',
+                'h1' => '個人主頁',
+                'intro' => '查看球友的個人資料與球友卡。',
                 'description' => '查看球友的個人資料與球友卡',
                 'robots' => 'noindex,follow',
             ]
@@ -247,6 +276,8 @@ Route::get('/profile/{uid}', function ($uid) {
 
     $seo = [
         'title' => $title,
+        'h1' => $player->name . ($metaBits ? '（' . implode('・', $metaBits) . '）' : '') . ' ' . $role,
+        'intro' => $description,
         'description' => $description,
         'canonical' => url('/profile/' . $user->uid),
     ];

@@ -2,10 +2,10 @@
 <div v-if="view === 'create'" class="max-w-4xl mx-auto">
     {{-- Page Title --}}
     <div class="mb-3 text-center">
-        <h1 class="text-3xl sm:text-4xl font-extrabold italic uppercase tracking-tighter text-slate-900">
+        <div class="text-3xl sm:text-4xl font-extrabold italic uppercase tracking-tighter text-slate-900">
             <span v-if="form.id">編輯球友卡</span>
             <span v-else>建立球友卡</span>
-        </h1>
+        </div>
         <p class="text-slate-400 font-bold text-xs uppercase tracking-[0.2em] mt-2">
             <span v-if="form.id">Update Your Player Card</span>
             <span v-else>Create Your Player Card</span>

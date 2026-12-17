@@ -5,9 +5,9 @@
         <div class="px-10 py-12 bg-slate-50/50 border-b border-slate-100 text-center relative overflow-hidden">
             <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-[60px] rounded-full"></div>
             <div class="relative z-10">
-                <h1 class="text-4xl font-black italic uppercase tracking-tighter leading-tight text-slate-900 mb-4">
+                <div class="text-4xl font-black italic uppercase tracking-tighter leading-tight text-slate-900 mb-4">
                     隱私權政策
-                </h1>
+                </div>
                 <p class="text-slate-400 text-sm font-bold uppercase tracking-widest">Privacy Policy & Terms of Service</p>
             </div>
         </div>

@@ -6,7 +6,7 @@
                 <button @click="goBack()" class="p-2 hover:bg-slate-100 rounded-xl transition-colors">
                     <app-icon name="arrow-left" class-name="w-5 h-5 text-slate-600"></app-icon>
                 </button>
-                <h1 class="text-base sm:text-lg font-black italic uppercase tracking-tight text-slate-900 whitespace-nowrap">個人主頁</h1>
+                <div class="text-base sm:text-lg font-black italic uppercase tracking-tight text-slate-900 whitespace-nowrap">個人主頁</div>
             </div>
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 {{-- Share Button (For everyone if player card exists) --}}

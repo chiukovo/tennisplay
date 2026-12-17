@@ -25,12 +25,12 @@
                     </div>
                 </div>
                 
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black italic uppercase tracking-tighter leading-none drop-shadow-xl">
+                <div class="text-4xl sm:text-5xl lg:text-6xl font-black italic uppercase tracking-tighter leading-none drop-shadow-xl">
                     <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400">約球友</span>
                     <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-500 pr-8 pb-2">
                         來 LoveTennis
                     </span>
-                </h1>
+                </div>
                 
                 <p class="text-slate-300 max-w-xl mx-auto lg:mx-0 text-sm sm:text-lg font-medium leading-relaxed tracking-wide opacity-90">
                     全台最專業的網球約打平台。<br class="hidden sm:block">

@@ -197,6 +197,15 @@
 
     {{-- Main Content --}}
     <main class="max-w-6xl w-full mx-auto px-4 pt-6 sm:pt-10 pb-4 sm:pb-8">
+        {{-- SSR 頁面標題：逐路由一個對題 h1（外殼各頁標題已降為 div，避免每頁 5 個主題錯置 h1） --}}
+        @if(!empty($seo['h1']))
+        <div class="mb-4 sm:mb-6">
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">{{ $seo['h1'] }}</h1>
+            @if(!empty($seo['intro']))
+            <p class="text-sm text-slate-500 mt-1">{{ $seo['intro'] }}</p>
+            @endif
+        </div>
+        @endif
         @include('pages.auth')
         @include('pages.home')
         @include('pages.create')

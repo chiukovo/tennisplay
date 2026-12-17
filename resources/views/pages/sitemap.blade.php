@@ -2,7 +2,7 @@
 <div v-if="view === 'sitemap'" class="animate__animated animate__fadeIn">
     <div class="max-w-4xl mx-auto py-12 px-4">
         <div class="text-center mb-16">
-            <h1 class="text-5xl font-black italic uppercase tracking-tighter text-slate-900 mb-4">網站地圖 <span class="text-blue-600">SITEMAP</span></h1>
+            <div class="text-5xl font-black italic uppercase tracking-tighter text-slate-900 mb-4">網站地圖 <span class="text-blue-600">SITEMAP</span></div>
             <p class="text-slate-500 font-bold uppercase tracking-widest text-sm">快速導覽 LoveTennis 各項功能</p>
         </div>
 

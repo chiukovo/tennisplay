@@ -102,6 +102,10 @@ $seoData = [
     'guide-tennis-shoes' => [
         'title' => '網球鞋怎麼選：依場地、腳型與支撐挑對鞋｜LoveTennis',
         'description' => '網球鞋怎麼選？依硬地、紅土、草地選鞋底，依腳型選楦頭，檢查鞋頭空間、腳跟鎖定與側向支撐，避免穿慢跑鞋打球扭傷。新手試穿檢查清單與換鞋時機一次看懂。',
+    ],
+    'guide-hitting-partner' => [
+        'title' => '網球陪打怎麼找：陪打、教練、約打球友差在哪？｜LoveTennis',
+        'description' => '網球陪打是什麼？陪打員、網球教練、約打球友三者差在哪？依 NTRP 程度、目標與預算選對人，第一次找陪打的流程與注意事項一次看懂。',
     ]
 ];
 
@@ -115,6 +119,10 @@ Route::get('/guide/racket', function () use ($seoData) {
 
 Route::get('/guide/tennis-shoes', function () use ($seoData) {
     return view('guide-tennis-shoes', ['seo' => $seoData['guide-tennis-shoes']]);
+});
+
+Route::get('/guide/hitting-partner', function () use ($seoData) {
+    return view('guide-hitting-partner', ['seo' => $seoData['guide-hitting-partner']]);
 });
 
 Route::get('/', function () use ($seoData) {
@@ -332,6 +340,7 @@ Route::get('/sitemap.xml', function () {
         url('/guide'),
         url('/guide/racket'),
         url('/guide/tennis-shoes'),
+        url('/guide/hitting-partner'),
     ];
 
     // sitemap 只放未過期活動；過期活動頁本身另加 noindex,follow

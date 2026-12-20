@@ -250,6 +250,10 @@
                 <span class="block font-black text-slate-900">新手網球拍怎麼選：重量、拍面、線床密度</span>
                 <span class="block text-sm text-slate-500 mt-1">依程度與打法挑拍的完整指南，附選購重點整理。</span>
             </a>
+            <a href="/guide/tennis-shoes" class="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-blue-300 hover:shadow-sm transition">
+                <span class="block font-black text-slate-900">網球鞋怎麼選：依場地、腳型與支撐挑對鞋</span>
+                <span class="block text-sm text-slate-500 mt-1">硬地、紅土鞋底怎麼分，寬腳窄腳怎麼挑，試穿檢查清單一次看懂。</span>
+            </a>
         </div>
     </section>
 
@@ -299,6 +303,7 @@
                     </a>
                     <a href="/guide" class="hover:text-blue-600 uppercase transition-colors">網球約打教學</a>
                     <a href="/guide/racket" class="hover:text-blue-600 uppercase transition-colors">新手球拍指南</a>
+                    <a href="/guide/tennis-shoes" class="hover:text-blue-600 uppercase transition-colors">網球鞋指南</a>
                     <a href="/privacy" @click.prevent="navigateTo('privacy')" class="hover:text-blue-600 uppercase transition-colors">隱私權政策</a>
                     <a href="/sitemap" @click.prevent="navigateTo('sitemap')" class="hover:text-blue-600 uppercase transition-colors">網站地圖</a>
                 </div>

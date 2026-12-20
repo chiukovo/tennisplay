@@ -91,7 +91,7 @@
                     <li><strong class="text-slate-900">先借再買：</strong>球友、教練、球場租借都能先試打，實際揮過、打過幾球再決定，比看規格表準得多。</li>
                     <li><strong class="text-slate-900">握把尺寸要合手：</strong>握把太粗手腕轉不動，太細容易滑掉。握住拍柄時，手指和手掌之間留一個指頭的空隙最剛好。</li>
                     <li><strong class="text-slate-900">不用一次攻頂：</strong>第一支拍是消耗品，也是練習品。先買一支好上手的，等程度進步、打法固定了，再換更適合自己的拍子。</li>
-                    <li><strong class="text-slate-900">預算分配：</strong>拍子之外，記得留預算給球鞋和球。鞋子抓地力不夠容易受傷，比拍子貴一點更值得。</li>
+                    <li><strong class="text-slate-900">預算分配：</strong>拍子之外，記得留預算給球鞋和球。鞋子抓地力不夠容易受傷，比拍子貴一點更值得。挑鞋看這篇：<a href="/guide/tennis-shoes" class="text-blue-600 hover:underline">網球鞋怎麼選</a>。</li>
                 </ul>
             </section>
 

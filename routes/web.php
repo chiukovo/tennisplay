@@ -106,6 +106,10 @@ $seoData = [
     'guide-hitting-partner' => [
         'title' => '網球陪打怎麼找：陪打、教練、約打球友差在哪？｜LoveTennis',
         'description' => '網球陪打是什麼？陪打員、網球教練、約打球友三者差在哪？依 NTRP 程度、目標與預算選對人，第一次找陪打的流程與注意事項一次看懂。',
+    ],
+    'guide-tennis-club' => [
+        'title' => '網球社團怎麼找、怎麼加入：管道、費用、程度與禮儀一次看懂｜LoveTennis',
+        'description' => '網球社團怎麼找？PTT、Facebook 社團、LINE 群組、球場現場與本站找球友六大管道，加入前要問清楚的程度、時段、費用分攤與請假規則，新手 NTRP 自評表與社團禮儀一次看懂。',
     ]
 ];
 
@@ -123,6 +127,10 @@ Route::get('/guide/tennis-shoes', function () use ($seoData) {
 
 Route::get('/guide/hitting-partner', function () use ($seoData) {
     return view('guide-hitting-partner', ['seo' => $seoData['guide-hitting-partner']]);
+});
+
+Route::get('/guide/tennis-club', function () use ($seoData) {
+    return view('guide-tennis-club', ['seo' => $seoData['guide-tennis-club']]);
 });
 
 Route::get('/', function () use ($seoData) {
@@ -341,6 +349,7 @@ Route::get('/sitemap.xml', function () {
         url('/guide/racket'),
         url('/guide/tennis-shoes'),
         url('/guide/hitting-partner'),
+        url('/guide/tennis-club'),
     ];
 
     // sitemap 只放未過期活動；過期活動頁本身另加 noindex,follow

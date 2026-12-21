@@ -195,7 +195,7 @@
                 </ul>
             </section>
 
-            <p class="leading-relaxed mb-8">裝備還沒備齊的，先看<a href="/guide/racket" class="text-blue-600 hover:underline">新手網球拍選購指南</a>與<a href="/guide/tennis-shoes" class="text-blue-600 hover:underline">網球鞋怎麼選</a>；想先從免費約打開始，可以去<a href="/events" class="text-blue-600 hover:underline">揪球開團</a>或<a href="/instant-play" class="text-blue-600 hover:underline">現在想打</a>看看有沒有合適的場次。</p>
+            <p class="leading-relaxed mb-8">裝備還沒備齊的，先看<a href="/guide/racket" class="text-blue-600 hover:underline">新手網球拍選購指南</a>與<a href="/guide/tennis-shoes" class="text-blue-600 hover:underline">網球鞋怎麼選</a>；想先從免費約打開始，可以去<a href="/events" class="text-blue-600 hover:underline">揪球開團</a>或<a href="/instant-play" class="text-blue-600 hover:underline">現在想打</a>看看有沒有合適的場次；想找固定班底長期打，看<a href="/guide/tennis-club" class="text-blue-600 hover:underline">網球社團怎麼找、怎麼加入</a>。</p>
 
             <div class="my-8 text-center">
                 <ins class="adsbygoogle"

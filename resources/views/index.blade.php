@@ -254,6 +254,10 @@
                 <span class="block font-black text-slate-900">網球鞋怎麼選：依場地、腳型與支撐挑對鞋</span>
                 <span class="block text-sm text-slate-500 mt-1">硬地、紅土鞋底怎麼分，寬腳窄腳怎麼挑，試穿檢查清單一次看懂。</span>
             </a>
+            <a href="/guide/tennis-club" class="block rounded-2xl border border-slate-200 bg-white p-4 hover:border-blue-300 hover:shadow-sm transition">
+                <span class="block font-black text-slate-900">網球社團怎麼找、怎麼加入</span>
+                <span class="block text-sm text-slate-500 mt-1">找團六大管道、費用分攤、新手程度自評與社團禮儀，固定班底這樣找。</span>
+            </a>
         </div>
     </section>
 
@@ -304,6 +308,7 @@
                     <a href="/guide" class="hover:text-blue-600 uppercase transition-colors">網球約打教學</a>
                     <a href="/guide/racket" class="hover:text-blue-600 uppercase transition-colors">新手球拍指南</a>
                     <a href="/guide/tennis-shoes" class="hover:text-blue-600 uppercase transition-colors">網球鞋指南</a>
+                    <a href="/guide/tennis-club" class="hover:text-blue-600 uppercase transition-colors">網球社團指南</a>
                     <a href="/privacy" @click.prevent="navigateTo('privacy')" class="hover:text-blue-600 uppercase transition-colors">隱私權政策</a>
                     <a href="/sitemap" @click.prevent="navigateTo('sitemap')" class="hover:text-blue-600 uppercase transition-colors">網站地圖</a>
                 </div>

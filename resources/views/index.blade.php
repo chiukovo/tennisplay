@@ -238,6 +238,20 @@
     </section>
     @endisset
 
+    {{-- SSR 球友/教練全量索引：真連結連到每個 profile 頁，補 sitemap 之外的站內爬取路徑 --}}
+    @isset($ssrPlayerIndex)
+    <section class="max-w-6xl w-full mx-auto px-4 pb-8" aria-label="{{ $ssrPlayerIndexTitle ?? '球友索引' }}">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 mb-3">{{ $ssrPlayerIndexTitle ?? '球友索引' }}（{{ $ssrPlayerIndex->count() }} 位）</h2>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-sm">
+            @foreach($ssrPlayerIndex as $p)
+            @if($p->user && $p->user->uid)
+            <li><a href="/profile/{{ $p->user->uid }}" class="block rounded-xl border border-slate-200 bg-white px-3 py-2 hover:border-blue-300 transition"><span class="font-bold text-slate-900">{{ $p->name }}</span>@if($p->is_coach)<span class="text-blue-600 font-bold"> 教練</span>@endif<span class="block text-slate-500 text-xs mt-0.5">{{ $p->region }}@if($p->level)・NTRP {{ $p->level }}@endif</span></a></li>
+            @endif
+            @endforeach
+        </ul>
+    </section>
+    @endisset
+
     {{-- Guide internal links: /guide 與 /guide/racket 原本首頁無任何連結（孤兒頁），補 SSR 內連導流 --}}
     <section class="max-w-6xl w-full mx-auto px-4 pb-8" aria-label="網球教學">
         <h2 class="text-lg sm:text-xl font-black text-slate-900 mb-3">網球教學</h2>

@@ -153,9 +153,17 @@ Route::get('/', function () use ($seoData) {
 
 Route::get('/list', function () use ($seoData) {
     $initialPlayers = \App\Models\Player::active()->latest()->take(20)->get();
+    // SSR 全量索引：sitemap 已放全部 active 球友頁，列表頁也要有真連結讓爬蟲與使用者走得到
+    $ssrPlayerIndex = \App\Models\Player::active()
+        ->with('user:id,uid')
+        ->select('id', 'user_id', 'name', 'region', 'level', 'is_coach')
+        ->orderBy('region')->orderBy('name')
+        ->take(5000)->get();
     return view('index', [
         'seo' => $seoData['list'],
-        'initialPlayers' => $initialPlayers
+        'initialPlayers' => $initialPlayers,
+        'ssrPlayerIndex' => $ssrPlayerIndex,
+        'ssrPlayerIndexTitle' => '全台球友索引',
     ]);
 });
 
@@ -165,9 +173,17 @@ Route::get('/create', function () use ($seoData) {
 
 Route::get('/coaches', function () use ($seoData) {
     $initialPlayers = \App\Models\Player::active()->where('is_coach', true)->latest()->take(20)->get();
+    // SSR 全量索引：sitemap 已放全部 active 球友頁，列表頁也要有真連結讓爬蟲與使用者走得到
+    $ssrPlayerIndex = \App\Models\Player::active()->where('is_coach', true)
+        ->with('user:id,uid')
+        ->select('id', 'user_id', 'name', 'region', 'level', 'is_coach')
+        ->orderBy('region')->orderBy('name')
+        ->take(5000)->get();
     return view('index', [
         'seo' => $seoData['coaches'],
-        'initialPlayers' => $initialPlayers
+        'initialPlayers' => $initialPlayers,
+        'ssrPlayerIndex' => $ssrPlayerIndex,
+        'ssrPlayerIndexTitle' => '全台網球教練索引',
     ]);
 });
 

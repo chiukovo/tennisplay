@@ -378,7 +378,7 @@ Route::get('/sitemap.xml', function () {
         ->with('user:id,uid')
         ->select('id', 'user_id', 'updated_at')
         ->orderBy('updated_at', 'desc')
-        ->take(100)
+        ->take(5000)
         ->get()
         ->map(function ($player) {
             return [

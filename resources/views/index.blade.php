@@ -324,7 +324,7 @@
                     <a href="/guide/tennis-shoes" class="hover:text-blue-600 uppercase transition-colors">網球鞋指南</a>
                     <a href="/guide/tennis-club" class="hover:text-blue-600 uppercase transition-colors">網球社團指南</a>
                     <a href="/privacy" @click.prevent="navigateTo('privacy')" class="hover:text-blue-600 uppercase transition-colors">隱私權政策</a>
-                    <a href="/sitemap" @click.prevent="navigateTo('sitemap')" class="hover:text-blue-600 uppercase transition-colors">網站地圖</a>
+                    <a href="/sitemap.xml" @click.prevent="navigateTo('sitemap')" class="hover:text-blue-600 uppercase transition-colors">網站地圖</a>
                 </div>
             </div>
         </div>

@@ -114,6 +114,10 @@ $seoData = [
     'guide-tennis-club' => [
         'title' => '網球社團怎麼找、怎麼加入：管道、費用、程度與禮儀一次看懂｜LoveTennis',
         'description' => '網球社團怎麼找？PTT、Facebook 社團、LINE 群組、球場現場與本站找球友六大管道，加入前要問清楚的程度、時段、費用分攤與請假規則，新手 NTRP 自評表與社團禮儀一次看懂。',
+    ],
+    'guide-beginner' => [
+        'title' => '網球新手入門：學網球順序、裝備預算與第一個月計畫｜LoveTennis',
+        'description' => '網球新手怎麼開始？先買拍還是先上課？裝備要花多少、第一個月每週練什麼、多久能跟人對打、什麼時候找教練與球友，這篇用一張順序表講清楚。',
     ]
 ];
 
@@ -139,6 +143,10 @@ Route::get('/guide/tennis-coach', function () use ($seoData) {
 
 Route::get('/guide/tennis-club', function () use ($seoData) {
     return view('guide-tennis-club', ['seo' => $seoData['guide-tennis-club']]);
+});
+
+Route::get('/guide/beginner', function () use ($seoData) {
+    return view('guide-beginner', ['seo' => $seoData['guide-beginner']]);
 });
 
 Route::get('/', function () use ($seoData) {
@@ -375,6 +383,7 @@ Route::get('/sitemap.xml', function () {
         url('/guide/hitting-partner'),
         url('/guide/tennis-club'),
         url('/guide/tennis-coach'),
+        url('/guide/beginner'),
     ];
 
     // sitemap 只放未過期活動；過期活動頁本身另加 noindex,follow

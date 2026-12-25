@@ -118,6 +118,10 @@ $seoData = [
     'guide-beginner' => [
         'title' => '網球新手入門：學網球順序、裝備預算與第一個月計畫｜LoveTennis',
         'description' => '網球新手怎麼開始？先買拍還是先上課？裝備要花多少、第一個月每週練什麼、多久能跟人對打、什麼時候找教練與球友，這篇用一張順序表講清楚。',
+    ],
+    'guide-tennis-rules' => [
+        'title' => '網球規則與計分：15、30、40、deuce、搶七一次看懂｜LoveTennis',
+        'description' => '網球計分為什麼是 15、30、40？deuce、advantage、搶七（tiebreak）怎麼算？一局、一盤、一場怎麼贏？發球、壓線、觸網、雙打站位等新手最常搞混的規則，這篇一次講清楚。',
     ]
 ];
 
@@ -147,6 +151,10 @@ Route::get('/guide/tennis-club', function () use ($seoData) {
 
 Route::get('/guide/beginner', function () use ($seoData) {
     return view('guide-beginner', ['seo' => $seoData['guide-beginner']]);
+});
+
+Route::get('/guide/tennis-rules', function () use ($seoData) {
+    return view('guide-tennis-rules', ['seo' => $seoData['guide-tennis-rules']]);
 });
 
 Route::get('/', function () use ($seoData) {
@@ -384,6 +392,7 @@ Route::get('/sitemap.xml', function () {
         url('/guide/tennis-club'),
         url('/guide/tennis-coach'),
         url('/guide/beginner'),
+        url('/guide/tennis-rules'),
     ];
 
     // sitemap 只放未過期活動；過期活動頁本身另加 noindex,follow
